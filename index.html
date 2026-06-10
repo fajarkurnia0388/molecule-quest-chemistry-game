@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Molecule Quest is an educational chemistry game prototype that helps learners understand compounds through interactive element-combination puzzles." />
+  <title>Molecule Quest — Chemistry Learning Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#lab">Skip to lab</a>
+
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark">MQ</span><span>Molecule Quest</span></div>
+      <div class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#lab">Play</a>
+        <a href="#case-study">Case Study</a>
+      </div>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Educational Game · Chemistry</p>
+        <h1>Discover chemistry by building molecules.</h1>
+        <p>
+          Molecule Quest turns chemical compounds into interactive puzzles where learners combine elements, test hypotheses, and unlock simple explanations.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#lab">Enter the Lab</a>
+          <a class="button secondary" href="#case-study">View Case Study</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbital">
+          <span class="atom atom-o">O</span>
+          <span class="atom atom-h one">H</span>
+          <span class="atom atom-h two">H</span>
+          <span class="bond b1"></span>
+          <span class="bond b2"></span>
+        </div>
+        <div class="formula-card">
+          <span>Current Discovery</span>
+          <strong>H₂O</strong>
+          <p>Water · essential compound</p>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="problem" class="section two-column">
+      <div>
+        <p class="eyebrow">The Problem</p>
+        <h2>Chemistry can feel abstract when learners only memorize formulas.</h2>
+      </div>
+      <div class="text-stack">
+        <p>
+          Students often learn compounds as symbols on paper, without seeing the relationship between elements, formulas, and real-world meaning.
+        </p>
+        <p>
+          Molecule Quest explores a more playful approach: learners pick elements, attempt combinations, receive feedback, and read short explanations when they discover a compound.
+        </p>
+      </div>
+    </section>
+
+    <section id="lab" class="section lab-shell" aria-labelledby="lab-title">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive Prototype</p>
+        <h2 id="lab-title">Build the target molecule</h2>
+        <p>Select elements to match the target formula. Learn from each attempt.</p>
+      </div>
+
+      <div class="lab-layout">
+        <aside class="panel target-panel" aria-label="Target molecule">
+          <h3>Quest Target</h3>
+          <div class="target-card">
+            <span id="targetDifficulty">Beginner</span>
+            <strong id="targetFormula">H₂O</strong>
+            <p id="targetHint">A compound needed by every living thing.</p>
+          </div>
+          <div class="progress-card">
+            <span>Discoveries</span>
+            <strong><span id="scoreCount">0</span>/<span id="totalCount">6</span></strong>
+          </div>
+          <button id="nextQuestBtn" class="button secondary full">Next Quest</button>
+        </aside>
+
+        <section class="workspace" aria-label="Molecule builder">
+          <div id="beaker" class="beaker" aria-live="polite">
+            <div class="liquid"></div>
+            <div id="selectedAtoms" class="selected-atoms"></div>
+          </div>
+          <div class="formula-preview">
+            <span>Your Formula</span>
+            <strong id="currentFormula">—</strong>
+          </div>
+          <div class="lab-actions">
+            <button id="testBtn" class="button primary">Test Molecule</button>
+            <button id="clearBtn" class="button secondary">Clear</button>
+          </div>
+          <p id="liveStatus" class="live-status" aria-live="polite">Select elements to begin your experiment.</p>
+        </section>
+
+        <aside class="panel elements-panel" aria-label="Element selector">
+          <h3>Element Shelf</h3>
+          <div id="elementShelf" class="element-shelf"></div>
+          <p class="small-note">Tip: formulas are normalized automatically, so H + H + O becomes H₂O.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section discovery-section">
+      <div class="section-heading narrow">
+        <p class="eyebrow">Learning Feedback</p>
+        <h2>Discovery Journal</h2>
+      </div>
+      <div id="journal" class="journal"></div>
+    </section>
+
+    <section id="case-study" class="section case-study">
+      <p class="eyebrow">Mini Case Study</p>
+      <h2>Turning formula memorization into experimentation</h2>
+      <div class="case-grid">
+        <div><h3>Target users</h3><p>Students and beginners who need a friendlier way to understand basic chemical compounds.</p></div>
+        <div><h3>My role</h3><p>Product concept, UI design, frontend development, game logic, and learning content structure.</p></div>
+        <div><h3>Tech stack</h3><p>HTML, CSS, JavaScript, LocalStorage, responsive UI, and accessibility-friendly feedback.</p></div>
+        <div><h3>Future improvement</h3><p>Build as a SwiftUI iOS app with drag-and-drop atoms, animations, quizzes, classroom mode, and AR molecule previews.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by Fajar Kurnia — Software Developer & Digital Enthusiast</p>
+    <p><a href="https://fajar-kurnia.vercel.app/">Portfolio</a> · <a href="https://github.com/fajarkurnia0388">GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
